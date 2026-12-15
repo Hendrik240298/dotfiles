@@ -75,7 +75,7 @@ hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER
 hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("XF86Calculator",           hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
-hl.bind(mainMod .. " + SHIFT + B",  hl.dsp.exec_cmd(launchOrFocus .. " '^brave.*' brave"))
+hl.bind(mainMod .. " + SHIFT + B",  hl.dsp.exec_cmd(launchOrFocus .. " '^brave-browser$' brave"))
 hl.bind(mainMod .. " + SHIFT + E",  hl.dsp.exec_cmd(launchOrFocus .. " '^code-oss$' code-oss"))
 hl.bind(mainMod .. " + SHIFT + F",  hl.dsp.exec_cmd(launchOrFocus .. " '^org[.]gnome[.]Nautilus$' " .. FILE_MANAGER))
 hl.bind(mainMod .. " + SHIFT + I",  hl.dsp.exec_cmd(cycleGhostty))
