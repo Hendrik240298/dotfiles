@@ -75,6 +75,35 @@ hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER
 hl.bind(mainMod .. " + T",          hl.dsp.exec_cmd(launchPrefix .. EDITOR))
 hl.bind(mainMod .. " + C",          hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
 hl.bind("XF86Calculator",           hl.dsp.exec_cmd(launchPrefix .. CALCULATOR))
+hl.bind(mainMod .. " + SHIFT + A", function()
+    local apps = {}
+    local activeApp
+
+    -- Brave app windows can share a class when their URLs differ only by port.
+    for _, window in ipairs(hl.get_windows()) do
+        if window.class:match("^brave%-.+__%-") then
+            local app = window.title:match(".* · (.+)$") or window.title
+            if app == "Hermes Agent" then app = "Hermes" end
+            if app == "Hermes" or app == "OpenCode" then
+                local previous = apps[app]
+                if not previous or window.focus_history_id < previous.focus_history_id then
+                    apps[app] = window
+                end
+                if window.active then activeApp = app end
+            end
+        end
+    end
+
+    local target = apps.Hermes or apps.OpenCode
+    if activeApp == "Hermes" and apps.OpenCode then
+        target = apps.OpenCode
+    end
+    if target then
+        hl.dispatch(hl.dsp.focus({ window = target }))
+    else
+        hl.dispatch(hl.dsp.exec_cmd(launchPrefix .. "gtk-launch hermes-homelab"))
+    end
+end, { description = "Switch between Hermes and OpenCode" })
 hl.bind(mainMod .. " + SHIFT + B",  hl.dsp.exec_cmd(launchOrFocus .. " '^brave-browser$' brave"))
 hl.bind(mainMod .. " + SHIFT + E",  hl.dsp.exec_cmd(launchOrFocus .. " '^code-oss$' code-oss"))
 hl.bind(mainMod .. " + SHIFT + F",  hl.dsp.exec_cmd(launchOrFocus .. " '^org[.]gnome[.]Nautilus$' " .. FILE_MANAGER))
